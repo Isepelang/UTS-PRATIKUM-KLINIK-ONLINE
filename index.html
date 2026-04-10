@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Apotek Online Premium</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600&family=Poppins:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Apotek Online Zayd Billah</h1>
+    </header>
+
+    <nav>
+      <ul>
+        <li><a href="#">Beranda</a></li>
+        <li><a href="#produk">Produk</a></li>
+        <li><a href="#pesanan">Pesan Obat</a></li>
+      </ul>
+    </nav>
+
+    <main>
+      <section id="produk" class="fade-in">
+        <h2>Daftar Produk / Layanan</h2>
+        <div class="card-container">
+          <div class="card">
+            <h3>Konsultasi Dokter</h3>
+            <p>Layanan Konsultasi 24 Jam Eksklusif</p>
+          </div>
+          <div class="card">
+            <h3>Vitamin C</h3>
+            <p>Menjaga Daya Tahan Tubuh Optimal</p>
+          </div>
+          <div class="card">
+            <h3>Obat Resep</h3>
+            <p>Tebus Resep Dokter Cepat & Tepat</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="pesanan" class="fade-in">
+        <h2>Pemesanan Obat</h2>
+        <form id="formPemesanan">
+          <div class="form-group">
+            <label>Nama Pasien:</label>
+            <input type="text" id="nama" placeholder="Masukkan Nama Lengkap" required />
+            <div class="error" id="err-nama"></div>
+          </div>
+
+          <div class="form-group">
+            <label>Email:</label>
+            <input type="email" id="email" placeholder="nama@email.com" required />
+            <div class="error" id="err-email"></div>
+          </div>
+
+          <div class="form-group">
+            <label>Jumlah Obat (Angka):</label>
+            <input type="number" id="jumlah" placeholder="Minimal 1" min="1" required />
+            <div class="error" id="err-jumlah"></div>
+          </div>
+
+          <div class="form-group">
+            <label>Jenis Obat:</label>
+            <select id="jenis_obat" required>
+              <option value="">-- Pilih Obat --</option>
+              <option value="Paracetamol Premium">Paracetamol Premium</option>
+              <option value="Amoxicillin">Amoxicillin</option>
+              <option value="Komix OBH Sirup 7 ml">Komix OBH Sirup 7 ml</option>
+              <option value="Woods Herbal Plus Honey 60 ml">Woods Herbal Plus Honey 60 ml</option>
+              <option value="Vicks Formula 44 Sirup 100 ml">Vicks Formula 44 Sirup 100 ml</option>
+              <option value="Vitamin C Booster">Vitamin C Booster</option>
+              <option value="Procold Flu dan Batuk">Procold Flu dan Batuk</option>
+              <option value="Tolak Angin Cair Flu Sido Muncul">
+                Tolak Angin Cair Flu Sido Muncul
+              </option>
+              <option value="Panadol 500 mg">Panadol 500 mg</option>
+              <option value="Breathy">Breathy</option>
+              <option value="Iliadin Obat Semprot Hidung Dewasa 10 ml">
+                Iliadin Obat Semprot Hidung Dewasa 10 ml
+              </option>
+              <option value="Vicks Inhaler with Keychain 0,5 ml">
+                Vicks Inhaler with Keychain 0,5 ml
+              </option>
+              <option value="Longatin 25 mg 4 Kapsul">Longatin 25 mg 4 Kapsul</option>
+              <option value="Decadryl Expectorant Sirup 60 ml">
+                Decadryl Expectorant Sirup 60 ml
+              </option>
+              <option value="Sanadryl Ekspektoran Sirup 60 ml">
+                Sanadryl Ekspektoran Sirup 60 ml
+              </option>
+              <option value="Prome Sirup 100 ml">Prome Sirup 100 ml</option>
+            </select>
+            <div class="error" id="err-jenis"></div>
+          </div>
+
+          <div class="form-group">
+            <label>Metode Pembayaran:</label>
+            <div class="radio-group">
+              <input type="radio" name="bayar" value="Transfer" required />
+              Transfer Bank
+              <input type="radio" name="bayar" value="COD" required />
+              COD
+            </div>
+            <div class="error" id="err-bayar"></div>
+          </div>
+
+          <button type="submit" id="btnSubmit">Pesan Sekarang</button>
+        </form>
+      </section>
+
+      <section id="keranjang" class="fade-in">
+        <h2>Daftar Keranjang</h2>
+        <div class="form-group row-flex">
+          <input type="text" id="itemBaru" placeholder="Nama Obat Baru..." style="flex: 2" />
+          <input type="number" id="jumlahBaru" placeholder="Jml" min="1" style="flex: 1" />
+          <button type="button" id="btnTambah">Tambah Data Obat</button>
+        </div>
+        <ul id="listDinamis"></ul>
+      </section>
+    </main>
+
+    <footer>
+      <p>&copy; 2026 UTS Klinik Online - Zayd Billah</p>
+    </footer>
+
+    <div id="customModal" class="modal">
+      <div class="modal-content">
+        <h3 id="modalTitle">Status</h3>
+        <p id="modalMessage">Pesan</p>
+        <button id="closeModal">Tutup</button>
+      </div>
+    </div>
+
+    <script src="scripts.js"></script>
+  </body>
+</html>
